@@ -73,6 +73,7 @@ h1{font-size:clamp(2.2rem,9vw,3.4rem)}
 .globe #tree{width:58%;margin:0}
 .base{width:62%;height:42px;margin:-10px auto 16px;position:relative;border-radius:10px 10px 22px 22px;background:linear-gradient(#8a5a32,#4a2c16);border-top:5px solid var(--gold)}
 .orn{width:13%;border-width:2px}
+#home>label.btn{display:none}
 .globe #tree{width:66%}
 .orn img{object-position:50% 30%}
 </style>
@@ -146,7 +147,7 @@ for(let i=0;i<14;i++){const l=document.createElement('span');l.className='light'
 for(let i=0;i<35;i++){const f=document.createElement('i');f.className='flake';f.style.left=Math.random()*100+'vw';f.style.animationDuration=6+Math.random()*9+'s';f.style.animationDelay=-Math.random()*12+'s';document.body.append(f)}
 draw();
 function hearts(n){for(let i=0;i<n;i++){const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.left=Math.random()*95+'vw';h.style.fontSize=14+Math.random()*26+'px';h.style.animationDelay=Math.random()*1.5+'s';document.body.append(h);setTimeout(()=>h.remove(),5500)}}
-[['#c8344a','You make my days brighter.'],['#2f6fb5','I miss your smile.'],['#8a4bb0','Thank you for reading this.']].forEach(([color,text],i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Open gift '+(i+1));b.innerHTML='<svg viewBox="0 0 60 60"><rect x="8" y="24" width="44" height="32" rx="3" fill="'+color+'"/><rect x="5" y="17" width="50" height="10" rx="2" fill="'+color+'"/><path d="M30 17V56M30 17C18 2 8 14 30 17C52 14 42 2 30 17" fill="none" stroke="#f2c76b" stroke-width="4"/></svg>';b.onclick=()=>{$('wish').textContent=text;hearts(12)};document.querySelector('.gifts').append(b)});
+[['#c8344a','You make my days brighter.'],['#2f6fb5','I miss your smile.'],['#8a4bb0','Every photo here is a memory I love.']].forEach(([color,text],i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Open gift '+(i+1));b.innerHTML='<svg viewBox="0 0 60 60"><rect x="8" y="24" width="44" height="32" rx="3" fill="'+color+'"/><rect x="5" y="17" width="50" height="10" rx="2" fill="'+color+'"/><path d="M30 17V56M30 17C18 2 8 14 30 17C52 14 42 2 30 17" fill="none" stroke="#f2c76b" stroke-width="4"/></svg>';b.onclick=()=>{$('wish').textContent=text;hearts(12)};document.querySelector('.gifts').append(b)});
 $('toTree').addEventListener('click',()=>hearts(30));
 $('tree').addEventListener('click',e=>{if(e.target.closest('.orn')){$('view').classList.add('pop');hearts(8)}});
 (()=>{const g=$('pine').getContext('2d'),r=(a,b)=>a+Math.random()*(b-a);
